@@ -188,6 +188,62 @@ function secureDelete() {
     }
 }
 </script>
+    
+<title>Live Food Stall Reviews</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #fff8f0; padding: 20px; }
+  .review-card { 
+    background: #ffe0b2; 
+    border-radius: 12px; 
+    padding: 15px; 
+    margin: 10px 0; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+    transition: transform 0.3s; 
+  }
+  .review-card:hover { transform: scale(1.02); }
+  .review-name { font-weight: bold; color: #d84315; }
+  .review-text { margin: 5px 0; color: #4e342e; }
+  .review-time { font-size: 0.8em; color: #6d4c41; }
+</style>
+</head>
+<body>
+
+<h2>Customer Reviews</h2>
+<div id="reviews"></div>
+
+<script>
+const sheetId = "1XZl-uZTUrSci_vBfixauOLiL5bNMd23L1w5MYz6QRNc";
+const sheetURL = `https://spreadsheets.google.com/feeds/list/${sheetId}/od6/public/values?alt=json`;
+
+async function fetchReviews() {
+  const res = await fetch(sheetURL);
+  const data = await res.json();
+  const entries = data.feed.entry || [];
+  const reviewsContainer = document.getElementById("reviews");
+  reviewsContainer.innerHTML = "";
+
+  entries.forEach(entry => {
+    const name = entry.gsx$name?.$t || "Anonymous";
+    const feedback = entry.gsx$feedback?.$t || "";
+    const time = entry.gsx$timestamp?.$t || "";
+
+    const card = document.createElement("div");
+    card.className = "review-card";
+    card.innerHTML = `<div class="review-name">${name}</div>
+                      <div class="review-text">${feedback}</div>
+                      <div class="review-time">${time}</div>`;
+    reviewsContainer.appendChild(card);
+  });
+}
+
+// Fetch every 10 seconds to keep it live
+fetchReviews();
+setInterval(fetchReviews, 10000);
+</script>
 
 </body>
 </html>
+
+</body>
+</html>
+
